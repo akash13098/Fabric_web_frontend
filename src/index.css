@@ -1,0 +1,121 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 30 23% 96%;
+    --foreground: 0 0% 10%;
+
+    --card: 30 23% 96%;
+    --card-foreground: 0 0% 10%;
+
+    --popover: 30 23% 96%;
+    --popover-foreground: 0 0% 10%;
+
+    --primary: 0 100% 27%;
+    --primary-foreground: 40 50% 95%;
+
+    --secondary: 43 72% 52%;
+    --secondary-foreground: 0 0% 10%;
+
+    --muted: 30 15% 90%;
+    --muted-foreground: 25 10% 45%;
+
+    --accent: 25 30% 25%;
+    --accent-foreground: 40 50% 95%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 30 15% 85%;
+    --input: 30 15% 85%;
+    --ring: 0 100% 27%;
+
+    --radius: 1rem;
+
+    --sidebar-background: 30 23% 96%;
+    --sidebar-foreground: 0 0% 10%;
+    --sidebar-primary: 0 100% 27%;
+    --sidebar-primary-foreground: 40 50% 95%;
+    --sidebar-accent: 30 15% 90%;
+    --sidebar-accent-foreground: 0 0% 10%;
+    --sidebar-border: 30 15% 85%;
+    --sidebar-ring: 0 100% 27%;
+
+    --gold: 43 72% 52%;
+    --cream: 30 23% 96%;
+    --maroon: 0 100% 27%;
+    --brown: 25 30% 25%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading;
+  }
+}
+
+@layer components {
+  .btn-luxury {
+    @apply inline-flex items-center justify-center px-8 py-3 bg-primary text-primary-foreground font-heading text-sm tracking-[0.2em] uppercase rounded-none border border-primary transition-all duration-300 hover:bg-transparent hover:text-primary;
+  }
+
+  .btn-luxury-outline {
+    @apply inline-flex items-center justify-center px-8 py-3 bg-transparent text-primary font-heading text-sm tracking-[0.2em] uppercase rounded-none border border-primary transition-all duration-300 hover:bg-primary hover:text-primary-foreground;
+  }
+
+  .btn-luxury-gold {
+    @apply inline-flex items-center justify-center px-8 py-3 bg-gold text-foreground font-heading text-sm tracking-[0.2em] uppercase rounded-none border border-gold transition-all duration-300 hover:bg-transparent hover:text-gold hover:border-gold;
+  }
+
+  .section-padding {
+    @apply py-20 md:py-32 px-6 md:px-12 lg:px-20;
+  }
+
+  .heading-display {
+    @apply font-heading text-4xl md:text-5xl lg:text-6xl font-medium tracking-tight leading-tight;
+  }
+
+  .heading-section {
+    @apply font-heading text-3xl md:text-4xl font-medium tracking-tight;
+  }
+
+  .text-elegant {
+    @apply font-body text-base md:text-lg leading-relaxed text-muted-foreground;
+  }
+
+  .marquee-track {
+    @apply flex whitespace-nowrap;
+    animation: marquee 25s linear infinite;
+  }
+
+  .hero-slide {
+    animation: kenburns 20s ease-in-out infinite;
+  }
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes kenburns {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+  100% { transform: scale(1); }
+}
+
+html {
+  scroll-behavior: smooth;
+}
